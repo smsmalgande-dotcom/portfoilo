@@ -22,17 +22,13 @@ const renderApp = () => {
         <App />
       </React.StrictMode>
     );
-    // إخفاء فوري بعد الرندرة
-    hideLoader();
+    // تأخير بسيط لضمان انتهاء الرندرة قبل إخفاء اللودر
+    setTimeout(hideLoader, 100);
   } catch (e) {
     console.error("Critical Render Error", e);
-    hideLoader(); // إخفاء اللودر حتى لو فشلنا لعرض أي خطأ
+    hideLoader();
   }
 };
 
-// بدء التطبيق
-if (document.readyState === 'complete') {
-  renderApp();
-} else {
-  window.addEventListener('load', renderApp);
-}
+// بدء التطبيق فوراً لأن Babel يقوم بتحميله بعد جاهزية المستند
+renderApp();
