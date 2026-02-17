@@ -30,16 +30,26 @@
         }
     </style>
     <script>
-        // تهيئة المتغيرات لضمان عدم حدوث خطأ عند التشغيل
+        // إعدادات البيئة
         window.process = { env: { API_KEY: "" } };
         window.global = window;
 
-        // التحقق من البروتوكول
+        // التحقق من البروتوكول وضمان إخفاء اللودر
         window.addEventListener('load', function() {
             if (window.location.protocol === 'file:') {
                 document.getElementById('protocol-warning').style.display = 'flex';
                 document.getElementById('app-loader').style.display = 'none';
             }
+
+            // مؤقت أمان: إذا استمر التحميل أكثر من 5 ثوانٍ، سيتم إخفاء الشاشة الخضراء لإظهار المحتوى
+            setTimeout(() => {
+                const loader = document.getElementById('app-loader');
+                if (loader && loader.style.display !== 'none') {
+                    console.warn("إخفاء يدوي لشاشة التحميل لضمان التشغيل");
+                    loader.style.opacity = '0';
+                    setTimeout(() => { loader.style.display = 'none'; }, 500);
+                }
+            }, 5000);
         });
     </script>
     <script type="importmap">
@@ -50,8 +60,8 @@
     "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
     "@google/genai": "https://esm.sh/@google/genai@1.41.0",
     "recharts": "https://esm.sh/recharts@2.12.0?external=react,react-dom",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/"
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
   }
 }
 </script>
@@ -62,7 +72,7 @@
         <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 20px;">تنبيه: تشغيل غير صحيح</h1>
         <p style="font-size: 1.2rem; max-width: 600px; line-height: 1.6;">
             يجب تشغيل هذا النظام عبر خادم (Server). 
-            <br>لقد قمت بفتح الملف مباشرة. يرجى رفعه على <b>GitHub</b> أو استخدام <b>Live Server</b>.
+            <br>يرجى رفع الملفات على <b>GitHub</b> ثم تفعيل <b>GitHub Pages</b> من الإعدادات.
         </p>
     </div>
 

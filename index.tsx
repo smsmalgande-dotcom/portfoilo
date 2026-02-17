@@ -3,12 +3,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 
-const startApp = () => {
+const renderApp = () => {
   const rootElement = document.getElementById('root');
   if (!rootElement) return;
 
-  const root = ReactDOM.createRoot(rootElement);
-  
   const hideLoader = () => {
     const loader = document.getElementById('app-loader');
     if (loader) {
@@ -18,22 +16,23 @@ const startApp = () => {
   };
 
   try {
+    const root = ReactDOM.createRoot(rootElement);
     root.render(
       <React.StrictMode>
         <App />
       </React.StrictMode>
     );
-    // إخفاء التحميل بعد ثانية واحدة من الرندرة
-    setTimeout(hideLoader, 1000);
-  } catch (error) {
-    console.error("Critical Error:", error);
+    // إخفاء فوري بعد الرندرة
     hideLoader();
+  } catch (e) {
+    console.error("Critical Render Error", e);
+    hideLoader(); // إخفاء اللودر حتى لو فشلنا لعرض أي خطأ
   }
 };
 
-// التأكد من تحميل الصفحة بالكامل قبل البدء
+// بدء التطبيق
 if (document.readyState === 'complete') {
-  startApp();
+  renderApp();
 } else {
-  window.addEventListener('load', startApp);
+  window.addEventListener('load', renderApp);
 }
