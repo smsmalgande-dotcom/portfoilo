@@ -44,15 +44,16 @@
           ]
         });
 
-        // مؤقت أمان لإخفاء الشاشة الخضراء في حال حدوث خطأ تقني
+        // مؤقت أمان لإخفاء الشاشة الخضراء في حال حدوث خطأ تقني غير متوقع
         window.addEventListener('load', function() {
             setTimeout(() => {
                 const loader = document.getElementById('app-loader');
                 if (loader && loader.style.display !== 'none') {
+                    console.log("إخفاء يدوي لشاشة التحميل لضمان التشغيل");
                     loader.style.opacity = '0';
                     setTimeout(() => { loader.style.display = 'none'; }, 500);
                 }
-            }, 6000);
+            }, 5000);
         });
     </script>
 
@@ -75,16 +76,18 @@
     <div id="app-loader">
         <div class="spinner"></div>
         <h2 style="font-weight: 900; font-size: 1.5rem;">PharmaMaster Pro</h2>
-        <p style="opacity: 0.7; margin-top: 10px;">جاري معالجة الكود السحابي...</p>
+        <p style="opacity: 0.7; margin-top: 10px;">جاري تشغيل النظام السحابي...</p>
     </div>
     
     <div id="root"></div>
 
-    <!-- استخدام Babel لتحميل وتشغيل ملف index.tsx كـ Module -->
+    <!-- 
+        مهم جداً: تمت إزالة data-type="module" لكي يقوم Babel بجلب الملف كنص (Text)
+        وتجنب خطأ الـ MIME Type الذي تفرضه المتصفحات على ملفات الـ .tsx في GitHub
+    -->
     <script 
         type="text/babel" 
         data-presets="my-custom-preset" 
-        data-type="module" 
         src="./index.tsx">
     </script>
 <script type="module" src="/index.tsx"></script>

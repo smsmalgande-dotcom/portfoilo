@@ -11,7 +11,9 @@ const renderApp = () => {
     const loader = document.getElementById('app-loader');
     if (loader) {
       loader.style.opacity = '0';
-      setTimeout(() => { loader.style.display = 'none'; }, 500);
+      setTimeout(() => { 
+        if (loader) loader.style.display = 'none'; 
+      }, 500);
     }
   };
 
@@ -22,13 +24,13 @@ const renderApp = () => {
         <App />
       </React.StrictMode>
     );
-    // تأخير بسيط لضمان انتهاء الرندرة قبل إخفاء اللودر
-    setTimeout(hideLoader, 100);
+    // إخفاء اللودر بعد وقت قصير من الرندرة للتأكد من ظهور الواجهة
+    setTimeout(hideLoader, 200);
   } catch (e) {
     console.error("Critical Render Error", e);
     hideLoader();
   }
 };
 
-// بدء التطبيق فوراً لأن Babel يقوم بتحميله بعد جاهزية المستند
+// بدء التطبيق
 renderApp();
