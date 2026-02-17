@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaMaster Pro - نظام الصيدلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    <link rel="manifest" href="metadata.json">
+    <meta name="theme-color" content="#064e3b">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; margin: 0; overflow-x: hidden; }
+        #app-loader {
+            position: fixed; inset: 0; background: #064e3b;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; color: white; transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.1);
+            border-left-color: #10b981; border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #protocol-warning {
+            display: none; position: fixed; inset: 0; background: #991b1b; color: white;
+            z-index: 10000; padding: 40px; text-align: center;
+        }
+    </style>
+    <script>
+        // تهيئة المتغيرات لضمان عدم حدوث خطأ عند التشغيل
+        window.process = { env: { API_KEY: "" } };
+        window.global = window;
+
+        // التحقق من البروتوكول
+        window.addEventListener('load', function() {
+            if (window.location.protocol === 'file:') {
+                document.getElementById('protocol-warning').style.display = 'flex';
+                document.getElementById('app-loader').style.display = 'none';
+            }
+        });
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.41.0",
+    "recharts": "https://esm.sh/recharts@2.12.0?external=react,react-dom",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="protocol-warning" style="flex-direction: column; align-items: center; justify-content: center;">
+        <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 20px;">تنبيه: تشغيل غير صحيح</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; line-height: 1.6;">
+            يجب تشغيل هذا النظام عبر خادم (Server). 
+            <br>لقد قمت بفتح الملف مباشرة. يرجى رفعه على <b>GitHub</b> أو استخدام <b>Live Server</b>.
+        </p>
+    </div>
+
+    <div id="app-loader">
+        <div class="spinner"></div>
+        <h2 style="font-weight: 900; font-size: 1.5rem;">PharmaMaster Pro</h2>
+        <p style="opacity: 0.7; margin-top: 10px;">جاري تشغيل النظام السحابي...</p>
+    </div>
+    
+    <div id="root"></div>
+
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
